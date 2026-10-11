@@ -1,6 +1,6 @@
 import {DropdownItem, DropdownSection, Separator} from '@heroui/react';
 import {useCardOverlayState} from '@lynx/components/card/useCardOverlayState';
-import {UseCardStoreType} from '@lynx/plugins/extensions/types';
+import {CardDataProps, UseCardStoreType} from '@lynx/plugins/extensions/types';
 import {useCallback} from 'react';
 
 import {isPythonSupportedModule} from '../../cross/CrossExtConstants';
@@ -9,7 +9,7 @@ import {PythonIcon} from './SvgIcons';
 
 type Props = {useCardStore: UseCardStoreType; useCardOverlayState: typeof useCardOverlayState};
 
-export default function CardMenu({useCardStore, useCardOverlayState}: Props) {
+function CardMenuContent({useCardStore, useCardOverlayState}: Props) {
   const state = useCardOverlayState(DepsModalKey);
 
   const id = useCardStore(state => state.id);
@@ -33,4 +33,9 @@ export default function CardMenu({useCardStore, useCardOverlayState}: Props) {
       <Separator className="bg-surface-secondary/70" />
     </>
   );
+}
+
+export default function CardMenu(props: CardDataProps) {
+  if (!props.useCardStore || !props.useCardOverlayState) return null;
+  return <CardMenuContent useCardStore={props.useCardStore} useCardOverlayState={props.useCardOverlayState} />;
 }

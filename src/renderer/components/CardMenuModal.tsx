@@ -1,6 +1,6 @@
 import {Button, Description, Popover} from '@heroui/react';
 import {useCardOverlayState} from '@lynx/components/card/useCardOverlayState';
-import {UseCardStoreType} from '@lynx/plugins/extensions/types';
+import {CardDataProps, UseCardStoreType} from '@lynx/plugins/extensions/types';
 import {useInstalledCard} from '@lynx/utils/hooks';
 import {Unplug} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
@@ -12,7 +12,7 @@ import PackageManagerModal from './Python/PackageManagement/PackageManager/Packa
 
 type Props = {useCardStore: UseCardStoreType; useCardOverlayState: typeof useCardOverlayState};
 
-export default function CardMenuModal({useCardOverlayState, useCardStore}: Props) {
+function CardMenuModalContent({useCardOverlayState, useCardStore}: Props) {
   const id = useCardStore(state => state.id);
   const title = useCardStore(state => state.title);
 
@@ -73,4 +73,9 @@ export default function CardMenuModal({useCardOverlayState, useCardStore}: Props
       title={`${title} Dependencies`}
     />
   );
+}
+
+export default function CardMenuModal(props: CardDataProps) {
+  if (!props.useCardStore || !props.useCardOverlayState) return null;
+  return <CardMenuModalContent useCardStore={props.useCardStore} useCardOverlayState={props.useCardOverlayState} />;
 }

@@ -33,6 +33,7 @@ export const getStep = (id: string) => {
     case AvailableModules.loraManager:
     case AvailableModules.chatTTS:
     case AvailableModules.llamaFactory:
+    case AvailableModules.audioCppWebui:
       index = 2;
       break;
     case AvailableModules.invoke:

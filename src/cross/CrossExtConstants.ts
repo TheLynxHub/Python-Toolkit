@@ -20,6 +20,7 @@ export const ModulesThatSupportPython = [
   'ChatTTS_2Noise',
   'LlamaFactory_AI',
   'Langflow_AI',
+  'Kigner_AudioCppWebui',
 ];
 
 /**
@@ -63,6 +64,7 @@ export const AvailableModules = {
   chatTTS: 'ChatTTS_2Noise',
   llamaFactory: 'LlamaFactory_AI',
   langFlow: 'Langflow_AI',
+  audioCppWebui: 'Kigner_AudioCppWebui',
 };
 
 /** @deprecated use Associates_StorageID instead */
