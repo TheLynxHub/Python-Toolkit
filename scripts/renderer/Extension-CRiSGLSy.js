@@ -1,14 +1,14 @@
 (function() {
 	try {
 		var e = "undefined" != typeof window ? window : "undefined" != typeof global ? global : "undefined" != typeof globalThis ? globalThis : "undefined" != typeof self ? self : {};
-		e.SENTRY_RELEASE = { id: "f9f2e045fae8353a4c8417903eeca14e9c7534d6" };
+		e.SENTRY_RELEASE = { id: "2801d945e1c32efe6dbbf51f081b584e3e1daaf1" };
 		var n = new e.Error().stack;
-		n && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[n] = "b75cfd2c-61a6-426a-90a9-553ac72fbc19", e._sentryDebugIdIdentifier = "sentry-dbid-b75cfd2c-61a6-426a-90a9-553ac72fbc19");
+		n && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[n] = "6b718dee-164e-4c58-920b-da4cbd66813c", e._sentryDebugIdIdentifier = "sentry-dbid-6b718dee-164e-4c58-920b-da4cbd66813c");
 	} catch (e) {}
 })();
-import { i as __toESM, n as __commonJSMin, r as __require, t as require_react } from "./react-D8T4eHZQ.js";
-import { r as importShared } from "./_virtual___federation_fn_import-DeyyGZp8.js";
-import { t as require_jsx_runtime } from "./jsx-runtime-cufphfvk.js";
+import { i as __toESM, n as __commonJSMin, r as __require, t as require_react } from "./react-D9mrvZ6t.js";
+import { r as importShared } from "./_virtual___federation_fn_import-Btp-yqe-.js";
+import { t as require_jsx_runtime } from "./jsx-runtime-BOUMZM7Y.js";
 //#region extension/src/cross/CrossExtConstants.ts
 var ModulesThatSupportPython = [
 	"LSHQQYTIGER_SD",
@@ -31,7 +31,8 @@ var ModulesThatSupportPython = [
 	"Rsxdalv_AG",
 	"ChatTTS_2Noise",
 	"LlamaFactory_AI",
-	"Langflow_AI"
+	"Langflow_AI",
+	"Kigner_AudioCppWebui"
 ];
 /**
 * Resolves the original card ID if the given ID is a duplicated card ID (e.g. "Automatic1111_SD_2" -> "Automatic1111_SD").
@@ -71,7 +72,8 @@ var AvailableModules = {
 	loraManager: "Willmiao_LoraManager",
 	chatTTS: "ChatTTS_2Noise",
 	llamaFactory: "LlamaFactory_AI",
-	langFlow: "Langflow_AI"
+	langFlow: "Langflow_AI",
+	audioCppWebui: "Kigner_AudioCppWebui"
 };
 var SENTRY_DSN = "https://ebebe2a9dba29dcb11d32283b74ef6ff@o4509344104316928.ingest.us.sentry.io/4510227807928320";
 //#endregion
@@ -134,7 +136,7 @@ function PythonIcon(props) {
 //#region extension/src/renderer/components/CardMenu.tsx
 var { DropdownItem, DropdownSection, Separator: Separator$3 } = await importShared("@heroui/react");
 var { useCallback: useCallback$18 } = await importShared("react");
-function CardMenu({ useCardStore, useCardOverlayState }) {
+function CardMenuContent({ useCardStore, useCardOverlayState }) {
 	const state = useCardOverlayState(DepsModalKey);
 	const id = useCardStore((state) => state.id);
 	const setMenuIsOpen = useCardStore((state) => state.setMenuIsOpen);
@@ -147,6 +149,13 @@ function CardMenu({ useCardStore, useCardOverlayState }) {
 		onPress,
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PythonIcon, {}), "Dependencies"]
 	}) }, "python_toolkit_menu"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Separator$3, { className: "bg-surface-secondary/70" })] });
+}
+function CardMenu(props) {
+	if (!props.useCardStore || !props.useCardOverlayState) return null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardMenuContent, {
+		useCardStore: props.useCardStore,
+		useCardOverlayState: props.useCardOverlayState
+	});
 }
 //#endregion
 //#region src/common/consts/ipcChannels/browser.ts
@@ -5084,7 +5093,7 @@ var startCase = createCompounder(function(result, word, index) {
 });
 //#endregion
 //#region src/renderer/mainWindow/utils/hooks.tsx
-var { Fragment: Fragment$1, useEffect: useEffect$31, useState: useState$35 } = await importShared("react");
+var { Fragment: Fragment$1, useEffect: useEffect$30, useState: useState$35 } = await importShared("react");
 /**
 * Hook to get an installed card by its ID.
 * @param cardId - The ID of the card to find
@@ -5182,7 +5191,7 @@ var hasA11yProp = (props) => {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var { createContext: createContext$1, useContext: useContext$1, useMemo: useMemo$15, createElement: createElement$2 } = await importShared("react");
+var { createContext: createContext$1, useContext: useContext$1, useMemo: useMemo$14, createElement: createElement$2 } = await importShared("react");
 var LucideContext = createContext$1({});
 var useLucideContext = () => useContext$1(LucideContext);
 //#endregion
@@ -5453,13 +5462,12 @@ var useCurrentTabId = () => useContext(TabContext);
 //#endregion
 //#region src/renderer/mainWindow/components/TabModal.tsx
 var { Modal: Modal$8 } = await importShared("@heroui/react");
-var { useCallback: useCallback$17, useEffect: useEffect$30, useLayoutEffect, useMemo: useMemo$14, useRef: useRef$7, useState: useState$34 } = await importShared("react");
+var { useCallback: useCallback$17, useLayoutEffect, useRef: useRef$7, useState: useState$34 } = await importShared("react");
 var { UNSAFE_PortalProvider: UNSAFE_PortalProvider$1 } = await importShared("react-aria");
 function TabModal({ isOpen, onOpenChange, children, size = "cover", isDismissable = true, backdropVariant, dialogClassName, containerClassName, isKeyboardDismissDisabled, tabId: explicitTabId }) {
 	const anchorRef = useRef$7(null);
 	const contextTabId = useCurrentTabId();
 	const [domTabId, setDomTabId] = useState$34(void 0);
-	const runningCards = useCardsState("runningCard");
 	useLayoutEffect(() => {
 		if (anchorRef.current) {
 			const wrapper = anchorRef.current.closest("[id$=\"_wrapper\"]");
@@ -5467,32 +5475,25 @@ function TabModal({ isOpen, onOpenChange, children, size = "cover", isDismissabl
 		}
 	}, []);
 	const resolvedTabId = explicitTabId ?? contextTabId ?? domTabId;
-	const [targetContainer, setTargetContainer] = useState$34(() => {
-		if (typeof document === "undefined") return null;
-		return resolvedTabId ? document.getElementById(`${resolvedTabId}_wrapper`) : null;
-	});
-	const currentRunningCard = useMemo$14(() => resolvedTabId ? runningCards.find((card) => card.tabId === resolvedTabId) : void 0, [runningCards, resolvedTabId]);
-	useEffect$30(() => {
-		if (!isOpen) {
-			setTargetContainer(null);
-			return;
+	const getContainer = useCallback$17(() => {
+		if (resolvedTabId) {
+			const el = document.getElementById(`${resolvedTabId}_wrapper`);
+			if (el) return el;
 		}
-		if (resolvedTabId) setTargetContainer(document.getElementById(`${resolvedTabId}_wrapper`));
-		else if (anchorRef.current) {
+		if (anchorRef.current) {
 			const wrapper = anchorRef.current.closest("[id$=\"_wrapper\"]");
-			setTargetContainer(wrapper ?? null);
-		} else setTargetContainer(null);
-	}, [isOpen, resolvedTabId]);
-	useEffect$30(() => {
-		if (isOpen && currentRunningCard && currentRunningCard.currentView === "browser") {
-			browserIpc.send.setVisible(currentRunningCard.id, false);
-			return () => {
-				browserIpc.send.setVisible(currentRunningCard.id, true);
-			};
+			if (wrapper) return wrapper;
 		}
-	}, [isOpen, currentRunningCard]);
+		return document.body;
+	}, [resolvedTabId]);
+	const mouseDownTargetRef = useRef$7(null);
+	const handleBackdropMouseDown = useCallback$17((e) => {
+		mouseDownTargetRef.current = e.target;
+	}, []);
 	const handleBackdropClick = useCallback$17((e) => {
-		if (isDismissable && e.target instanceof HTMLElement && e.target.closest(".modal__backdrop, .modal__container") && !e.target.closest(".modal__dialog")) onOpenChange?.(false);
+		const mouseDownTarget = mouseDownTargetRef.current;
+		mouseDownTargetRef.current = null;
+		if (isDismissable && mouseDownTarget instanceof HTMLElement && mouseDownTarget.closest(".modal__backdrop, .modal__container") && !mouseDownTarget.closest(".modal__dialog") && e.target instanceof HTMLElement && e.target.closest(".modal__backdrop, .modal__container") && !e.target.closest(".modal__dialog")) onOpenChange?.(false);
 	}, [isDismissable, onOpenChange]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 		ref: anchorRef,
@@ -5501,13 +5502,14 @@ function TabModal({ isOpen, onOpenChange, children, size = "cover", isDismissabl
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Modal$8, {
 		isOpen,
 		onOpenChange,
-		children: targetContainer ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UNSAFE_PortalProvider$1, {
-			getContainer: () => targetContainer,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UNSAFE_PortalProvider$1, {
+			getContainer,
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Modal$8.Backdrop, {
-				className: "h-full",
 				isDismissable: false,
 				variant: backdropVariant,
 				onClick: handleBackdropClick,
+				onMouseDown: handleBackdropMouseDown,
+				className: "h-full pointer-events-auto",
 				isKeyboardDismissDisabled,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Modal$8.Container, {
 					size,
@@ -5520,21 +5522,6 @@ function TabModal({ isOpen, onOpenChange, children, size = "cover", isDismissabl
 							children
 						})
 					})
-				})
-			})
-		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Modal$8.Backdrop, {
-			className: "h-full",
-			isDismissable: false,
-			variant: backdropVariant,
-			onClick: handleBackdropClick,
-			isKeyboardDismissDisabled,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Modal$8.Container, {
-				size,
-				scroll: "inside",
-				className: `h-full max-h-full ${containerClassName}`,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Modal$8.Dialog, {
-					className: size === "cover" ? `h-full max-h-full ${dialogClassName}` : dialogClassName,
-					children
 				})
 			})
 		})
@@ -12217,7 +12204,7 @@ var package_default = {
 	name: "lynxhub",
 	productName: "LynxHub",
 	desktopName: "ai.kindabrazy.lynxhub.desktop",
-	version: "3.6.0",
+	version: "3.6.1",
 	type: "module",
 	description: "Cross-platform, extensible terminal/browser for AI management",
 	main: "./out/main/index.cjs",
@@ -12233,7 +12220,7 @@ var package_default = {
 	homepage: "https://github.com/TheLynxHub/LynxHub",
 	appDetails: {
 		"title": "LynxHub",
-		"buildNumber": 66,
+		"buildNumber": 67,
 		"detailedDescription": "Open-source, cross-platform terminal and browser, designed for managing AI. Highly modular and extensible, it's the all-in-one environment for AI power users.",
 		"moduleApiVersion": "2.1.0",
 		"extensionApiVersion": "2.2.0"
@@ -12573,7 +12560,6 @@ var appChannels = {
 	updateCancel: "app:updateCancel",
 	updateInstall: "app:updateInstall",
 	updateInstallLater: "app:updateInstallLater",
-	updateChannelChange: "app:updateChannelChange",
 	getCurrentDataPath: "app:getCurrentDataPath",
 	selectAnotherDataPath: "app:selectAnotherDataPath",
 	isValidDataPath: "app:isValidDataPath",
@@ -12619,7 +12605,6 @@ var applicationIpc = {
 		onShowToast: (result) => lynxIpc.on(appChannels.showToast, result),
 		onNewTab: (result) => lynxIpc.on(appChannels.onNewTab, result),
 		updateError: (result) => lynxIpc.on(appChannels.updateError, result),
-		updateChannelChange: (result) => lynxIpc.on(appChannels.updateChannelChange, result),
 		updateStatus: (result) => lynxIpc.on(appChannels.updateStatus, result),
 		onOnline: (result) => lynxIpc.on(appChannels.onOnline, result)
 	}
@@ -44007,7 +43992,7 @@ function PackageManagerModal({ title = "Package Manager", actionButtons, state, 
 //#region extension/src/renderer/components/CardMenuModal.tsx
 var { Button: Button$13, Description: Description$12, Popover: Popover$4 } = await importShared("@heroui/react");
 var { useEffect: useEffect$15, useMemo: useMemo$7, useState: useState$17 } = await importShared("react");
-function CardMenuModal({ useCardOverlayState, useCardStore }) {
+function CardMenuModalContent({ useCardOverlayState, useCardStore }) {
 	const id = useCardStore((state) => state.id);
 	const title = useCardStore((state) => state.title);
 	const originalId = useMemo$7(() => getOriginalCardId(id), [id]);
@@ -44069,6 +44054,13 @@ function CardMenuModal({ useCardOverlayState, useCardStore }) {
 		setPythonPath,
 		actionButtons,
 		title: `${title} Dependencies`
+	});
+}
+function CardMenuModal(props) {
+	if (!props.useCardStore || !props.useCardOverlayState) return null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardMenuModalContent, {
+		useCardStore: props.useCardStore,
+		useCardOverlayState: props.useCardOverlayState
 	});
 }
 //#endregion
@@ -52294,8 +52286,9 @@ var { Avatar, Button: Button$3, Card, Description: Description$5, Label: Label$4
 /**
 * A card component for the Tools page, featuring a spotlight effect and hover animations.
 */
-function ToolsCard({ id, title, description, icon, onPress, footer, avatarClassName }) {
-	const isPinned = useIsPinnedCard(id || "");
+function ToolsCard({ id, title, description, icon, onPress, footer, avatarClassName, isPinned: isPinnedProp, onPinPress, hidePin = false }) {
+	const isPinnedFromHook = useIsPinnedCard(id || "");
+	const isPinned = isPinnedProp !== void 0 ? isPinnedProp : isPinnedFromHook;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
 		className: "w-75 h-46 relative group transform border border-surface  hover:shadow-lg hover:scale-[1.02] transition-all duration-200 cursor-pointer",
 		onClick: () => {
@@ -52326,14 +52319,19 @@ function ToolsCard({ id, title, description, icon, onPress, footer, avatarClassN
 			}) }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card.Footer, {
 				className: "justify-between flex items-center",
-				children: [id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				children: [!hidePin && (id || onPinPress || isPinnedProp !== void 0) ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					onClick: (e) => e.stopPropagation(),
 					className: "flex items-center gap-x-2",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$3, {
 						className: "shrink-0 -translate-x-2 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100",
 						onPress: () => {
-							AddBreadcrumb_Renderer(`Pin ToolsCard: id:${id} , ${isPinned ? "remove" : "add"}`);
-							storageUtilsIpc.invoke.pinnedCards(isPinned ? "remove" : "add", id);
+							if (onPinPress) {
+								AddBreadcrumb_Renderer(`Pin ToolsCard: id:${id || title} , ${isPinned ? "remove" : "add"}`);
+								onPinPress();
+							} else if (id) {
+								AddBreadcrumb_Renderer(`Pin ToolsCard: id:${id} , ${isPinned ? "remove" : "add"}`);
+								storageUtilsIpc.invoke.pinnedCards(isPinned ? "remove" : "add", id);
+							}
 						},
 						size: "sm",
 						variant: "ghost",
@@ -53281,6 +53279,7 @@ var getStep = (id) => {
 		case AvailableModules.loraManager:
 		case AvailableModules.chatTTS:
 		case AvailableModules.llamaFactory:
+		case AvailableModules.audioCppWebui:
 			index = 2;
 			break;
 		case AvailableModules.invoke:
@@ -53356,4 +53355,4 @@ function InitialExtensions(lynxAPI) {
 //#endregion
 export { InitialExtensions as t };
 
-//# sourceMappingURL=Extension-DhSu8au8.js.map
+//# sourceMappingURL=Extension-CRiSGLSy.js.map

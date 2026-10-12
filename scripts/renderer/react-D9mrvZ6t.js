@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = "undefined" != typeof window ? window : "undefined" != typeof global ? global : "undefined" != typeof globalThis ? globalThis : "undefined" != typeof self ? self : {};
-		e.SENTRY_RELEASE = { id: "f9f2e045fae8353a4c8417903eeca14e9c7534d6" };
+		e.SENTRY_RELEASE = { id: "2801d945e1c32efe6dbbf51f081b584e3e1daaf1" };
 		var n = new e.Error().stack;
 		n && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[n] = "40890b78-8dea-4fb5-8591-801ff8df8d6e", e._sentryDebugIdIdentifier = "sentry-dbid-40890b78-8dea-4fb5-8591-801ff8df8d6e");
 	} catch (e) {}
@@ -416,4 +416,4 @@ var require_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 //#endregion
 export { __toESM as i, __commonJSMin as n, __require as r, require_react as t };
 
-//# sourceMappingURL=react-D8T4eHZQ.js.map
+//# sourceMappingURL=react-D9mrvZ6t.js.map
