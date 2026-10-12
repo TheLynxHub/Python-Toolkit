@@ -1,6 +1,6 @@
 {
   "name": "python_toolkit",
-  "version": "0.15.7",
+  "version": "0.15.8",
   "type": "module",
   "dependencies": {
     "crypto-js": "^4.2.0",
