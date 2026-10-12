@@ -7,7 +7,7 @@
     "which": "^7.0.0"
   },
   "devDependencies": {
-    "@renovatebot/pep440": "^5.0.0",
+    "@renovatebot/pep440": "^5.0.1",
     "@types/crypto-js": "^4.2.2",
     "@types/which": "^3.0.4"
   }
