@@ -2,128 +2,100 @@
   "versions": [
     {
       "version": "0.15.8",
-      "commit": "ffffcd7",
       "engines": {
         "extensionApi": "^2.2.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.15.7",
-      "commit": "b8937fc",
       "engines": {
         "extensionApi": "^2.2.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.15.6",
-      "commit": "6197424",
       "engines": {
         "extensionApi": "^2.2.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.15.5",
-      "commit": "ff78831",
       "engines": {
         "extensionApi": "^2.2.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.15.3",
-      "commit": "8f77e08",
       "engines": {
         "extensionApi": "^2.2.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.15.2",
-      "commit": "dffadbc",
       "engines": {
         "extensionApi": "^2.0.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.15.1",
-      "commit": "3f50549",
       "engines": {
         "extensionApi": "^2.0.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.15.0",
-      "commit": "d7b1f67",
       "engines": {
         "extensionApi": "^2.0.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.14.2",
-      "commit": "93719d1",
       "engines": {
         "extensionApi": "^2.0.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.14.1",
-      "commit": "0999107",
       "engines": {
         "extensionApi": "^1.0.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.14.0",
-      "commit": "b14e95e",
       "engines": {
         "extensionApi": "^1.0.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux", "darwin"]
     },
     {
       "version": "0.13.1",
-      "commit": "ce3568d",
       "engines": {
         "extensionApi": "^1.0.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux"]
     },
     {
       "version": "0.13.0",
-      "commit": "df55301",
       "engines": {
         "extensionApi": "^1.0.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux"]
     },
     {
       "version": "0.12.0",
-      "commit": "4faf811",
       "engines": {
         "extensionApi": "^1.0.0"
       },
-      "stage": "public",
       "platforms": ["win32", "linux"]
     }
   ],
